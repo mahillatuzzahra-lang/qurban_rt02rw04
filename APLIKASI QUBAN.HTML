@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembagian Hewan Qurban - Syariat Islam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a1a0f;
+            --bg-secondary: #0f2516;
+            --card: rgba(15, 40, 25, 0.7);
+            --card-solid: #112b1a;
+            --border: rgba(45, 120, 70, 0.25);
+            --fg: #e8f5e9;
+            --fg-muted: #8aac92;
+            --accent: #2d9e55;
+            --accent-light: #4cd97a;
+            --gold: #d4a853;
+            --gold-light: #f0d48a;
+            --danger: #e85d4a;
+            --warning: #e8a84a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-amiri { font-family: 'Amiri', serif; }
+
+        /* Pola geometri islami background */
+        .islamic-pattern {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(45,158,85,0.5) 50px, rgba(45,158,85,0.5) 51px),
+                repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(45,158,85,0.5) 50px, rgba(45,158,85,0.5) 51px),
+                repeating-linear-gradient(45deg, transparent, transparent 70px, rgba(212,168,83,0.3) 70px, rgba(212,168,83,0.3) 71px),
+                repeating-linear-gradient(-45deg, transparent, transparent 70px, rgba(212,168,83,0.3) 70px, rgba(212,168,83,0.3) 71px);
+        }
+
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb-1 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(45,158,85,0.15), transparent 70%);
+            top: -100px; right: -100px;
+            animation: floatOrb 20s ease-in-out infinite;
+        }
+
+        .glow-orb-2 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(212,168,83,0.1), transparent 70%);
+            bottom: 10%; left: -100px;
+            animation: floatOrb 25s ease-in-out infinite reverse;
+        }
+
+        .glow-orb-3 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(45,158,85,0.1), transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: floatOrb 18s ease-in-out infinite;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -20px) scale(1.1); }
+            50% { transform: translate(-20px, 30px) scale(0.95); }
+            75% { transform: translate(15px, 15px) scale(1.05); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .hero-header {
+            background: linear-gradient(180deg, rgba(15,40,25,0.95) 0%, rgba(10,26,15,0.8) 100%);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            transition: box-shadow 0.3s;
+        }
+
+        .hero-header.scrolled {
+            box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+        }
+
+        /* Bintang 8 titik dekoratif */
+        .star-8 {
+            display: inline-block;
+            width: 20px; height: 20px;
+            background: var(--gold);
+            clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+            opacity: 0.6;
+        }
+
+        .star-8-sm {
+            width: 12px; height: 12px;
+        }
+
+        /* Kartu */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(45, 120, 70, 0.4);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        /* Input */
+        .input-field {
+            background: rgba(10, 26, 15, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--fg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            width: 100%;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(45,158,85,0.15);
+        }
+
+        .input-field::placeholder {
+            color: var(--fg-muted);
+            opacity: 0.6;
+        }
+
+        select.input-field {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238aac92' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L2 5h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+
+        select.input-field option {
+            background: var(--card-solid);
+            color: var(--fg);
+        }
+
+        /* Tombol */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #1f7a40);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1));
+            pointer-events: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45,158,85,0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #b8892e);
+            color: #1a1a0a;
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 6px 20px rgba(212,168,83,0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(45,158,85,0.1);
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid rgba(232,93,74,0.3);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-danger:hover {
+            background: rgba(232,93,74,0.1);
+            border-color: var(--danger);
+        }
+
+        /* Label */
+        .label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--fg-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-green {
+            background: rgba(45,158,85,0.15);
+            color: var(--accent-light);
+            border: 1px solid rgba(45,158,85,0.3);
+        }
+
+        .badge-gold {
+            background: rgba(212,168,83,0.15);
+            color: var(--gold-light);
+            border: 1px solid rgba(212,168,83,0.3);
+        }
+
+        .badge-red {
+            background: rgba(232,93,74,0.15);
+            color: #f08070;
+            border: 1px solid rgba(232,93,74,0.3);
+        }
+
+        /* Progress Steps */
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .step-item.active {
+            background: rgba(45,158,85,0.1);
+        }
+
+        .step-item.completed .step-num {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .step-num {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--fg-muted);
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .step-item.active .step-num {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 12px rgba(45,158,85,0.2);
+        }
+
+        /* Tabel */
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .data-table thead th {
+            background: rgba(45,158,85,0.1);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-light);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table thead th:first-child { border-radius: 10px 0 0 0; }
+        .data-table thead th:last-child { border-radius: 0 10px 0 0; }
+
+        .data-table tbody td {
+            padding: 12px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(45,120,70,0.1);
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(45,158,85,0.05);
+        }
+
+        /* Ringkasan Kartu */
+        .summary-card {
+            border-radius: 14px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 80px; height: 80px;
+            border-radius: 0 0 0 80px;
+            opacity: 0.1;
+        }
+
+        .summary-keluarga {
+            background: rgba(45,158,85,0.1);
+            border: 1px solid rgba(45,158,85,0.25);
+        }
+
+        .summary-keluarga::before { background: var(--accent); }
+
+        .summary-tetangga {
+            background: rgba(212,168,83,0.1);
+            border: 1px solid rgba(212,168,83,0.25);
+        }
+
+        .summary-tetangga::before { background: var(--gold); }
+
+        .summary-fakir {
+            background: rgba(100,180,220,0.1);
+            border: 1px solid rgba(100,180,220,0.25);
+        }
+
+        .summary-fakir::before { background: #64b4dc; }
+
+        /* Animasi masuk */
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in-right {
+            animation: slideRight 0.4s ease forwards;
+        }
+
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Peserta item */
+        .peserta-item {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        /* Donut chart CSS */
+        .donut-chart {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .donut-center {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: var(--card-solid);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            backdrop-filter: blur(12px);
+            animation: toastIn 0.4s ease forwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 360px;
+        }
+
+        .toast-success {
+            background: rgba(45,158,85,0.9);
+            border: 1px solid rgba(45,158,85,0.5);
+            color: #fff;
+        }
+
+        .toast-error {
+            background: rgba(232,93,74,0.9);
+            border: 1px solid rgba(232,93,74,0.5);
+            color: #fff;
+        }
+
+        .toast-warning {
+            background: rgba(232,168,74,0.9);
+            border: 1px solid rgba(232,168,74,0.5);
+            color: #1a1a0a;
+        }
+
+        .toast-exit {
+            animation: toastOut 0.3s ease forwards;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(40px); }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-solid);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Print */
+        @media print {
+            body { background: #fff; color: #000; }
+            .no-print { display: none !important; }
+            .card { background: #fff; border: 1px solid #ccc; box-shadow: none; backdrop-filter: none; }
+            .summary-card { border: 1px solid #ccc; }
+            .data-table thead th { background: #e8f5e9; color: #1a1a0a; }
+            .islamic-pattern, .glow-orb, .toast-container, .hero-header { display: none !important; }
+            * { color-adjust: exact; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(45,158,85,0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(45,158,85,0.5); }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .steps-sidebar { display: none; }
+            .main-content { margin-left: 0 !important; }
+            .mobile-steps { display: flex !important; }
+        }
+
+        /* Partikel mengambang */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { opacity: 0; transform: translateY(-20px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dekorasi background -->
+    <div class="islamic-pattern"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+
+    <!-- Partikel -->
+    <div id="particles"></div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal Dalil -->
+    <div class="modal-overlay" id="dalilModal">
+        <div class="modal-content p-8">
+            <div class="flex justify-between items-start mb-6">
+                <h3 class="text-xl font-bold" style="color:var(--gold)">Dalil & Dasar Hukum Qurban</h3>
+                <button onclick="closeModal('dalilModal')" class="text-2xl" style="color:var(--fg-muted)" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="space-y-5 text-sm leading-relaxed" style="color:var(--fg)">
+                <div class="p-4 rounded-xl" style="background:rgba(45,158,85,0.08); border:1px solid rgba(45,158,85,0.2)">
+                    <p class="font-amiri text-lg mb-2" style="color:var(--gold-light)">فَصَلِّ لِرَبِّكَ وَانْحَرْ</p>
+                    <p class="font-semibold mb-1">QS. Al-Kautsar: 2</p>
+                    <p style="color:var(--fg-muted)">"Maka dirikanlah shalat karena Rabbmu dan berkorbanlah." (Q.S. Al-Kautsar: 2)</p>
+                </div>
+                <div class="p-4 rounded-xl" style="background:rgba(45,158,85,0.08); border:1px solid rgba(45,158,85,0.2)">
+                    <p class="font-amiri text-lg mb-2" style="color:var(--gold-light)">وَلِكُلِّ أُمَّةٍ جَعَلْنَا مَنْسَكًا لِيَذْكُرُوا اسْمَ اللَّهِ عَلَىٰ مَا رَزَقَهُمْ مِنْ بَهِيمَةِ الْأَنْعَامِ</p>
+                    <p class="font-semibold mb-1">QS. Al-Hajj: 34</p>
+                    <p style="color:var(--fg-muted)">"Dan bagi tiap-tiap umat telah Kami syariatkan ibadah (kurban) supaya mereka menyebut nama Allah terhadap binatang ternak yang telah Allah rezekikan kepada mereka."</p>
+                </div>
+                <div class="p-4 rounded-xl" style="background:rgba(212,168,83,0.08); border:1px solid rgba(212,168,83,0.2)">
+                    <p class="font-bold mb-2" style="color:var(--gold)">Hadits Shahih Muslim no. 1971</p>
+                    <p style="color:var(--fg-muted)">Dari Aisyah radhiyallahu 'anha, bahwa Nabi shallallahu 'alaihi wa sallam bersabda: <em>"Tidaklah seorang anak Adam melakukan amal pada hari Nahr (hari raya qurban) yang lebih dicintai oleh Allah selain menyalurkan darah (hewan qurban). Sungguh hewan qurban itu akan datang pada hari kiamat dengan tanduknya, bulunya, dan kukunya. Dan sungguh darah qurban itu sampai kepada Allah sebelum menetes ke tanah. Maka sucikanlah jiwa kalian dengannya."</em></p>
+                </div>
+                <div class="p-4 rounded-xl" style="background:rgba(212,168,83,0.08); border:1px solid rgba(212,168,83,0.2)">
+                    <p class="font-bold mb-2" style="color:var(--gold)">Hadits Shahih Bukhari no. 5545 & Muslim no. 1318</p>
+                    <p style="color:var(--fg-muted)">Dari Salama bin Al-Akwa' radhiyallahu 'anhu, Nabi shallallahu 'alaihi wa sallam bersabda: <em>"Siapa yang menyembelih (qurban) sebelum shalat, maka sembelihlah lagi sebagai pengganti. Dan siapa yang belum menyembelih, maka sembelihlah dengan menyebut nama Allah."</em></p>
+                </div>
+                <div class="p-4 rounded-xl" style="background:rgba(100,180,220,0.08); border:1px solid rgba(100,180,220,0.2)">
+                    <p class="font-bold mb-2" style="color:#64b4dc">Ketentuan Pembagian (Pendapat Ulama)</p>
+                    <ul class="space-y-2 mt-2" style="color:var(--fg-muted)">
+                        <li><strong style="color:var(--fg)">Mayoritas Ulama (Hanafi, Maliki, Hanbali):</strong> Dianjurkan membagi daging qurban menjadi 3 bagian: 1/3 untuk keluarga, 1/3 untuk tetangga/sahabat, dan 1/3 untuk fakir miskin. Boleh juga memakan semuanya atau menyedekahkan semuanya.</li>
+                        <li><strong style="color:var(--fg)">Imam Syafi'i:</strong> Disunnahkan memakan sedikit dari daging qurban, namun hukum asalnya adalah disunnahkan bersedekahkan seluruhnya.</li>
+                        <li><strong style="color:var(--fg)">Kesepakatan:</strong> Tidak boleh menjual daging qurban. Panitia yang mengurus penyembelihan boleh mendapat bagian jika termasuk orang yang berhak.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cetak -->
+    <div class="modal-overlay" id="printModal">
+        <div class="modal-content p-8" id="printContent">
+            <!-- Diisi oleh JS -->
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <!-- Header -->
+        <header class="hero-header no-print" id="mainHeader">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg, var(--accent), #1f7a40)">
+                        <i class="fas fa-mosque text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold tracking-tight" style="color:var(--fg)">Qurban<span style="color:var(--gold)">Pro</span></h1>
+                        <p class="text-xs" style="color:var(--fg-muted)">Pembagian Sesuai Syariat</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal('dalilModal')" class="btn-outline text-xs py-2 px-3">
+                        <i class="fas fa-book-quran mr-1"></i> Dalil
+                    </button>
+                    <button onclick="resetAll()" class="btn-outline text-xs py-2 px-3" style="color:var(--danger); border-color:rgba(232,93,74,0.3)">
+                        <i class="fas fa-rotate-left mr-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Steps -->
+        <div class="mobile-steps no-print hidden px-4 py-3 gap-2" style="background:var(--bg-secondary); border-bottom:1px solid var(--border)">
+            <button onclick="goToStep(0)" class="flex-1 py-2 rounded-lg text-xs font-bold mobile-step-btn" data-step="0">Jenis Hewan</button>
+            <button onclick="goToStep(1)" class="flex-1 py-2 rounded-lg text-xs font-bold mobile-step-btn" data-step="1">Peserta</button>
+            <button onclick="goToStep(2)" class="flex-1 py-2 rounded-lg text-xs font-bold mobile-step-btn" data-step="2">Berat Daging</button>
+            <button onclick="goToStep(3)" class="flex-1 py-2 rounded-lg text-xs font-bold mobile-step-btn" data-step="3">Hasil</button>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-4 pt-10 pb-8 no-print">
+            <div class="text-center max-w-2xl mx-auto">
+                <div class="flex justify-center gap-3 mb-5">
+                    <span class="star-8"></span>
+                    <span class="star-8 star-8-sm" style="opacity:0.3; margin-top:4px"></span>
+                    <span class="star-8"></span>
+                </div>
+                <h2 class="font-amiri text-3xl md:text-4xl font-bold mb-4" style="color:var(--gold-light)">
+                    بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+                </h2>
+                <p class="text-base leading-relaxed" style="color:var(--fg-muted)">
+                    Aplikasi pembagian hewan qurban berdasarkan ketentuan syariat Islam.
+                    Sapi/Kerbau dibagi maksimal 7 orang, Kambing/Domba untuk 1 orang.
+                    Daging dibagi: <strong style="color:var(--accent-light)">1/3 keluarga</strong>, <strong style="color:var(--gold-light)">1/3 tetangga</strong>, <strong style="color:#8ad4f0">1/3 fakir miskin</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Main Layout -->
+        <div class="max-w-7xl mx-auto px-4 pb-16 flex gap-6">
+            <!-- Sidebar Steps -->
+            <aside class="steps-sidebar w-64 flex-shrink-0 no-print">
+                <div class="card p-4 sticky top-24">
+                    <p class="text-xs font-bold uppercase tracking-wider mb-4" style="color:var(--fg-muted)">Langkah-Langkah</p>
+                    <nav class="space-y-1" id="stepsNav">
+                        <div class="step-item active" onclick="goToStep(0)" data-step="0">
+                            <div class="step-num">1</div>
+                            <div>
+                                <p class="text-sm font-semibold">Jenis Hewan</p>
+                                <p class="text-xs" style="color:var(--fg-muted)">Pilih & jumlah hewan</p>
+                            </div>
+                        </div>
+                        <div class="step-item" onclick="goToStep(1)" data-step="1">
+                            <div class="step-num">2</div>
+                            <div>
+                                <p class="text-sm font-semibold">Peserta Qurban</p>
+                                <p class="text-xs" style="color:var(--fg-muted)">Nama-nama pembagi</p>
+                            </div>
+                        </div>
+                        <div class="step-item" onclick="goToStep(2)" data-step="2">
+                            <div class="step-num">3</div>
+                            <div>
+                                <p class="text-sm font-semibold">Estimasi Daging</p>
+                                <p class="text-xs" style="color:var(--fg-muted)">Berat & pembagian</p>
+                            </div>
+                        </div>
+                        <div class="step-item" onclick="goToStep(3)" data-step="3">
+                            <div class="step-num">4</div>
+                            <div>
+                                <p class="text-sm font-semibold">Hasil Akhir</p>
+                                <p class="text-xs" style="color:var(--fg-muted)">Ringkasan & cetak</p>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <!-- Info Box -->
+                    <div class="mt-6 p-4 rounded-xl" style="background:rgba(212,168,83,0.08); border:1px solid rgba(212,168,83,0.2)">
+                        <p class="text-xs font-bold mb-2" style="color:var(--gold)"><i class="fas fa-lightbulb mr-1"></i> Info Penting</p>
+                        <ul class="space-y-2 text-xs" style="color:var(--fg-muted)" id="infoTips">
+                            <li class="flex gap-2"><span style="color:var(--gold)">•</span> Sapi/kerbau: maks 7 orang per ekor</li>
+                            <li class="flex gap-2"><span style="color:var(--gold)">•</span> Kambing/domba: 1 orang per ekor</li>
+                            <li class="flex gap-2"><span style="color:var(--gold)">•</span> Daging haram dijual</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 min-w-0 main-content" style="margin-left:0">
+
+                <!-- STEP 0: Jenis Hewan -->
+                <div class="step-content" id="step0">
+                    <div class="card p-6 md:p-8 fade-in">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(45,158,85,0.15)">
+                                <i class="fas fa-cow" style="color:var(--accent)"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">Jenis & Jumlah Hewan Qurban</h3>
+                                <p class="text-xs" style="color:var(--fg-muted)">Tentukan hewan yang akan disembelih</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Pilihan Hewan -->
+                            <div>
+                                <label class="label">Jenis Hewan</label>
+                                <select class="input-field" id="jenisHewan" onchange="onJenisChange()">
+                                    <option value="">-- Pilih Jenis Hewan --</option>
+                                    <option value="sapi">Sapi / Kerbau</option>
+                                    <option value="kambing">Kambing / Domba</option>
+                                </select>
+                                <p class="text-xs mt-2" style="color:var(--fg-muted)" id="jenisInfo"></p>
+                            </div>
+
+                            <!-- Jumlah -->
+                            <div>
+                                <label class="label">Jumlah Ekor</label>
+                                <input type="number" class="input-field" id="jumlahHewan" min="1" max="100" placeholder="Contoh: 2" value="" oninput="onJumlahChange()">
+                                <p class="text-xs mt-2" style="color:var(--fg-muted)" id="jumlahInfo"></p>
+                            </div>
+                        </div>
+
+                        <!-- Visual Hewan -->
+                        <div class="mt-6 p-6 rounded-xl text-center" style="background:rgba(10,26,15,0.5); border:1px dashed var(--border)" id="visualHewan">
+                            <div class="text-5xl mb-3 opacity-30"><i class="fas fa-paw"></i></div>
+                            <p class="text-sm" style="color:var(--fg-muted)">Pilih jenis hewan untuk melihat visualisasi</p>
+                        </div>
+
+                        <!-- Ketentuan -->
+                        <div class="mt-6" id="ketentuanBox" style="display:none">
+                            <div class="p-4 rounded-xl" style="background:rgba(45,158,85,0.06); border:1px solid rgba(45,158,85,0.15)">
+                                <p class="text-sm font-bold mb-2" style="color:var(--accent-light)"><i class="fas fa-scale-balanced mr-1"></i> Ketentuan Syariat</p>
+                                <div class="text-sm space-y-1" style="color:var(--fg-muted)" id="ketentuanText"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end mt-6">
+                            <button class="btn-primary" onclick="nextStep(1)" id="btnStep0Next" disabled>
+                                Lanjut <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 1: Peserta -->
+                <div class="step-content" id="step1" style="display:none">
+                    <div class="card p-6 md:p-8 fade-in">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(212,168,83,0.15)">
+                                <i class="fas fa-users" style="color:var(--gold)"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">Peserta / Pemilik Qurban</h3>
+                                <p class="text-xs" style="color:var(--fg-muted)" id="pesertaSubtitle">Masukkan nama peserta</p>
+                            </div>
+                        </div>
+
+                        <div id="pesertaContainer"></div>
+
+                        <div class="flex justify-between mt-6">
+                            <button class="btn-outline" onclick="goToStep(0)">
+                                <i class="fas fa-arrow-left mr-2"></i> Kembali
+                            </button>
+                            <button class="btn-primary" onclick="nextStep(2)" id="btnStep1Next" disabled>
+                                Lanjut <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Estimasi Daging -->
+                <div class="step-content" id="step2" style="display:none">
+                    <div class="card p-6 md:p-8 fade-in">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(100,180,220,0.15)">
+                                <i class="fas fa-weight-hanging" style="color:#64b4dc"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">Estimasi Berat Daging</h3>
+                                <p class="text-xs" style="color:var(--fg-muted)">Masukkan estimasi berat per ekor (kg)</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="label">Estimasi Berat Daging Per Ekor (kg)</label>
+                                <input type="number" class="input-field" id="beratDaging" min="1" placeholder="Contoh: 200" oninput="onBeratChange()">
+                                <p class="text-xs mt-2" style="color:var(--fg-muted)">Sapi: umumnya 150-300 kg, Kambing: 15-30 kg</p>
+                            </div>
+                            <div>
+                                <label class="label">Presentase Daging Bersih (%)</label>
+                                <input type="number" class="input-field" id="persenDaging" min="30" max="70" value="55" oninput="onBeratChange()">
+                                <p class="text-xs mt-2" style="color:var(--fg-muted)">Daging bersih dari berat hidup (umumnya 50-60%)</p>
+                            </div>
+                        </div>
+
+                        <!-- Pembagian per Kategori -->
+                        <div class="mb-6">
+                            <p class="text-sm font-bold mb-3" style="color:var(--fg)">Pengaturan Pembagian per Peserta</p>
+                            <p class="text-xs mb-4" style="color:var(--fg-muted)">Sunnah pembagian: 1/3 untuk keluarga, 1/3 untuk tetangga/sahabat, 1/3 untuk fakir miskin. Anda bisa menyesuaikan sesuai kebutuhan.</p>
+
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="p-4 rounded-xl" style="background:rgba(45,158,85,0.06); border:1px solid rgba(45,158,85,0.2)">
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <div class="w-3 h-3 rounded-full" style="background:var(--accent)"></div>
+                                        <span class="text-sm font-bold" style="color:var(--accent-light)">Keluarga</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="range" min="0" max="100" value="33" id="sliderKeluarga" class="flex-1" oninput="onSliderChange()" style="accent-color:var(--accent)">
+                                        <span class="text-sm font-bold w-12 text-right" id="valKeluarga" style="color:var(--accent-light)">33%</span>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-xl" style="background:rgba(212,168,83,0.06); border:1px solid rgba(212,168,83,0.2)">
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <div class="w-3 h-3 rounded-full" style="background:var(--gold)"></div>
+                                        <span class="text-sm font-bold" style="color:var(--gold-light)">Tetangga</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="range" min="0" max="100" value="33" id="sliderTetangga" class="flex-1" oninput="onSliderChange()" style="accent-color:var(--gold)">
+                                        <span class="text-sm font-bold w-12 text-right" id="valTetangga" style="color:var(--gold-light)">33%</span>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-xl" style="background:rgba(100,180,220,0.06); border:1px solid rgba(100,180,220,0.2)">
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <div class="w-3 h-3 rounded-full" style="background:#64b4dc"></div>
+                                        <span class="text-sm font-bold" style="color:#8ad4f0">Fakir Miskin</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="range" min="0" max="100" value="34" id="sliderFakir" class="flex-1" oninput="onSliderChange()" style="accent-color:#64b4dc">
+                                        <span class="text-sm font-bold w-12 text-right" id="valFakir" style="color:#8ad4f0">34%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 text-center">
+                                <span class="badge" id="totalPersenBadge" style="background:rgba(45,158,85,0.15); color:var(--accent-light); border:1px solid rgba(45,158,85,0.3)">Total: 100%</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between mt-6">
+                            <button class="btn-outline" onclick="goToStep(1)">
+                                <i class="fas fa-arrow-left mr-2"></i> Kembali
+                            </button>
+                            <button class="btn-primary" onclick="nextStep(3)" id="btnStep2Next" disabled>
+                                Hitung Pembagian <i class="fas fa-calculator ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Hasil -->
+                <div class="step-content" id="step3" style="display:none">
+                    <div id="hasilContainer"></div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // ==================== STATE ====================
+        let state = {
+            currentStep: 0,
+            jenisHewan: '',       // 'sapi' atau 'kambing'
+            jumlahHewan: 0,
+            peserta: [],           // Array of {nama, hewanKe}
+            beratPerEkor: 0,
+            persenDaging: 55,
+            pembagian: { keluarga: 33, tetangga: 33, fakir: 34 },
+            completedSteps: new Set()
+        };
+
+        // ==================== PARTIKEL ====================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const symbols = ['✦', '✧', '◇', '○'];
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.className = 'floating-particle';
+                p.textContent = symbols[i % symbols.length];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.fontSize = (8 + Math.random() * 10) + 'px';
+                p.style.color = Math.random() > 0.5 ? 'rgba(45,158,85,0.5)' : 'rgba(212,168,83,0.4)';
+                p.style.animationDuration = (15 + Math.random() * 25) + 's';
+                p.style.animationDelay = (Math.random() * 20) + 's';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // ==================== HEADER SCROLL ====================
+        window.addEventListener('scroll', () => {
+            document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        // ==================== TOAST ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icons = { success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle' };
+            toast.innerHTML = `<i class="fas ${icons[type]}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ==================== MODAL ====================
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+        // Tutup modal klik luar
+        document.querySelectorAll('.modal-overlay').forEach(m => {
+            m.addEventListener('click', (e) => {
+                if (e.target === m) m.classList.remove('active');
+            });
+        });
+
+        // ==================== NAVIGASI STEP ====================
+        function goToStep(n) {
+            state.currentStep = n;
+            // Sembunyikan semua
+            document.querySelectorAll('.step-content').forEach(el => el.style.display = 'none');
+            document.getElementById('step' + n).style.display = 'block';
+            // Animasi
+            const el = document.getElementById('step' + n).firstElementChild;
+            el.classList.remove('fade-in');
+            void el.offsetWidth;
+            el.classList.add('fade-in');
+
+            // Update sidebar
+            document.querySelectorAll('.step-item').forEach(item => {
+                const s = parseInt(item.dataset.step);
+                item.classList.remove('active', 'completed');
+                if (s === n) item.classList.add('active');
+                if (state.completedSteps.has(s) && s !== n) item.classList.add('completed');
+            });
+
+            // Update mobile
+            document.querySelectorAll('.mobile-step-btn').forEach(btn => {
+                const s = parseInt(btn.dataset.step);
+                if (s === n) {
+                    btn.style.background = 'var(--accent)';
+                    btn.style.color = '#fff';
+                } else if (state.completedSteps.has(s)) {
+                    btn.style.background = 'rgba(45,158,85,0.2)';
+                    btn.style.color = 'var(--accent-light)';
+                } else {
+                    btn.style.background = 'rgba(45,158,85,0.08)';
+                    btn.style.color = 'var(--fg-muted)';
+                }
+            });
+
+            // Generate konten step 3
+            if (n === 3) generateHasil();
+        }
+
+        function nextStep(n) {
+            // Validasi sebelum lanjut
+            if (n === 1) {
+                if (!state.jenisHewan || state.jumlahHewan < 1) {
+                    showToast('Pilih jenis hewan dan jumlah yang valid', 'error');
+                    return;
+                }
+                state.completedSteps.add(0);
+                generatePesertaForm();
+            } else if (n === 2) {
+                // Validasi peserta
+                const minPeserta = state.jenisHewan === 'sapi' ? state.jumlahHewan : state.jumlahHewan;
+                const totalPeserta = state.peserta.length;
+                if (totalPeserta < minPeserta) {
+                    showToast(`Minimal ${minPeserta} peserta harus diisi`, 'error');
+                    return;
+                }
+                state.completedSteps.add(1);
+            } else if (n === 3) {
+                const berat = parseFloat(document.getElementById('beratDaging').value);
+                if (!berat || berat < 1) {
+                    showToast('Masukkan estimasi berat daging yang valid', 'error');
+                    return;
+                }
+                state.beratPerEkor = berat;
+                state.persenDaging = parseInt(document.getElementById('persenDaging').value) || 55;
+                state.pembagian = {
+                    keluarga: parseInt(document.getElementById('sliderKeluarga').value),
+                    tetangga: parseInt(document.getElementById('sliderTetangga').value),
+                    fakir: parseInt(document.getElementById('sliderFakir').value)
+                };
+                const total = state.pembagian.keluarga + state.pembagian.tetangga + state.pembagian.fakir;
+                if (total !== 100) {
+                    showToast(`Total pembagian harus 100% (saat ini: ${total}%)`, 'error');
+                    return;
+                }
+                state.completedSteps.add(2);
+            }
+            goToStep(n);
+        }
+
+        // ==================== STEP 0: JENIS HEWAN ====================
+        function onJenisChange() {
+            const val = document.getElementById('jenisHewan').value;
+            state.jenisHewan = val;
+            const info = document.getElementById('jenisInfo');
+            const visual = document.getElementById('visualHewan');
+            const ketentuan = document.getElementById('ketentuanBox');
+            const ketentuanText = document.getElementById('ketentuanText');
+            const btn = document.getElementById('btnStep0Next');
+
+            if (val === 'sapi') {
+                info.innerHTML = '<i class="fas fa-info-circle mr-1" style="color:var(--accent)"></i> Sapi/Kerbau boleh dibagi maksimal 7 orang per ekor';
+                visual.innerHTML = `
+                    <div class="flex justify-center gap-4 flex-wrap">
+                        <div class="text-center">
+                            <div class="text-5xl mb-2" style="color:var(--accent)"><i class="fas fa-cow"></i></div>
+                            <p class="text-sm font-bold">Sapi / Kerbau</p>
+                            <p class="text-xs" style="color:var(--fg-muted)">Maks. 7 orang/ekor</p>
+                        </div>
+                        <div class="flex flex-col justify-center gap-2 text-left" style="color:var(--fg-muted)">
+                            <span class="badge badge-green"><i class="fas fa-check mr-1"></i> Umur minimal 2 tahun</span>
+                            <span class="badge badge-green"><i class="fas fa-check mr-1"></i> Sehat & tidak cacat</span>
+                            <span class="badge badge-green"><i class="fas fa-check mr-1"></i> Cukup gemuk</span>
+                        </div>
+                    </div>`;
+                ketentuan.style.display = 'block';
+                ketentuanText.innerHTML = `
+                    <p>• Berdasarkan hadits, sapi/kerbau dapat dibagi menjadi <strong style="color:var(--fg)">maksimal 7 orang</strong> sebagai satu ekor qurban.</p>
+                    <p>• Setiap orang mendapat bagian <strong style="color:var(--fg)">1/7</strong> dari hewan tersebut.</p>
+                    <p>• Ketujuh orang berniat qurban dengan satu ekor sapi/kerbau.</p>
+                    <p>• Jika kurang dari 7 orang, sisanya bisa diberikan untuk sedekah/fakir miskin.</p>`;
+            } else if (val === 'kambing') {
+                info.innerHTML = '<i class="fas fa-info-circle mr-1" style="color:var(--accent)"></i> Kambing/Domba hanya untuk 1 orang per ekor';
+                visual.innerHTML = `
+                    <div class="flex justify-center gap-4 flex-wrap">
+                        <div class="text-center">
+                            <div class="text-5xl mb-2" style="color:var(--gold)"><i class="fas fa-hippo"></i></div>
+                            <p class="text-sm font-bold">Kambing / Domba</p>
+                            <p class="text-xs" style="color:var(--fg-muted)">1 orang/ekor</p>
+                        </div>
+                        <div class="flex flex-col justify-center gap-2 text-left" style="color:var(--fg-muted)">
+                            <span class="badge badge-gold"><i class="fas fa-check mr-1"></i> Kambing umur min. 2 tahun</span>
+                            <span class="badge badge-gold"><i class="fas fa-check mr-1"></i> Domba umur min. 1 tahun</span>
+                            <span class="badge badge-gold"><i class="fas fa-check mr-1"></i> Sehat & tidak cacat</span>
+                        </div>
+                    </div>`;
+                ketentuan.style.display = 'block';
+                ketentuanText.innerHTML = `
+                    <p>• Kambing/Domba hanya boleh untuk <strong style="color:var(--fg)">1 orang per ekor</strong>.</p>
+                    <p>• Tidak boleh menggabungkan niat qurban kambing untuk beberapa orang.</p>
+                    <p>• Kambing minimal umur <strong style="color:var(--fg)">2 tahun (masuk tahun ke-3)</strong>, domba minimal <strong style="color:var(--fg)">1 tahun (masuk tahun ke-2)</strong>.</p>
+                    <p>• Domba jasad yang besar (seperti domba merino) cukup umur 6 bulan.</p>`;
+            } else {
+                info.innerHTML = '';
+                visual.innerHTML = `
+                    <div class="text-5xl mb-3 opacity-30"><i class="fas fa-paw"></i></div>
+                    <p class="text-sm" style="color:var(--fg-muted)">Pilih jenis hewan untuk melihat visualisasi</p>`;
+                ketentuan.style.display = 'none';
+            }
+
+            checkStep0();
+        }
+
+        function onJumlahChange() {
+            const val = parseInt(document.getElementById('jumlahHewan').value) || 0;
+            state.jumlahHewan = val;
+            const info = document.getElementById('jumlahInfo');
+
+            if (state.jenisHewan === 'sapi' && val > 0) {
+                const totalSlot = val * 7;
+                info.innerHTML = `<i class="fas fa-users mr-1" style="color:var(--gold)"></i> ${val} ekor sapi = ${totalSlot} slot peserta (maks 7 per ekor)`;
+            } else if (state.jenisHewan === 'kambing' && val > 0) {
+                info.innerHTML = `<i class="fas fa-users mr-1" style="color:var(--gold)"></i> ${val} ekor kambing = ${val} slot peserta (1 per ekor)`;
+            } else {
+                info.innerHTML = '';
+            }
+            checkStep0();
+        }
+
+        function checkStep0() {
+            const btn = document.getElementById('btnStep0Next');
+            btn.disabled = !(state.jenisHewan && state.jumlahHewan >= 1);
+        }
+
+        // ==================== STEP 1: PESERTA ====================
+        function generatePesertaForm() {
+            const container = document.getElementById('pesertaContainer');
+            const subtitle = document.getElementById('pesertaSubtitle');
+            state.peserta = [];
+
+            if (state.jenisHewan === 'sapi') {
+                subtitle.textContent = `Masukkan nama peserta untuk ${state.jumlahHewan} ekor sapi (maks 7 per ekor)`;
+
+                let html = '';
+                for (let h = 1; h <= state.jumlahHewan; h++) {
+                    html += `
+                        <div class="mb-6 slide-in-right" style="animation-delay:${(h-1)*0.1}s">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" style="background:linear-gradient(135deg,var(--accent),#1f7a40); color:#fff">${h}</div>
+                                <span class="text-sm font-bold">Sapi Ke-${h}</span>
+                                <span class="badge badge-green text-xs">Maks 7 orang</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="sapiGroup${h}">
+                                ${generatePesertaInput(h, 1)}
+                                ${generatePesertaInput(h, 2)}
+                                ${generatePesertaInput(h, 3)}
+                            </div>
+                            <button onclick="tambahPesertaSapi(${h})" class="btn-outline text-xs mt-3" id="btnTambah${h}" ${false ? 'disabled' : ''}>
+                                <i class="fas fa-plus mr-1"></i> Tambah Peserta
+                            </button>
+                        </div>`;
+                }
+                container.innerHTML = html;
+
+            } else {
+                subtitle.textContent = `Masukkan nama peserta untuk ${state.jumlahHewan} ekor kambing/domba`;
+                let html = '<div class="space-y-3">';
+                for (let h = 1; h <= state.jumlahHewan; h++) {
+                    html += `
+                        <div class="flex items-center gap-3 peserta-item" style="animation-delay:${(h-1)*0.05}s">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0" style="background:linear-gradient(135deg,var(--gold),#b8892e); color:#1a1a0a">${h}</div>
+                            <span class="text-xs flex-shrink-0" style="color:var(--fg-muted); width:50px">Ke-${h}</span>
+                            <input type="text" class="input-field" placeholder="Nama peserta qurban ke-${h}" data-hewan="${h}" data-slot="1" oninput="onPesertaInput(this)">
+                        </div>`;
+                }
+                html += '</div>';
+                container.innerHTML = html;
+            }
+
+            updateBtnStep1();
+        }
+
+        function generatePesertaInput(hewanKe, slot) {
+            return `
+                <div class="flex items-center gap-2 peserta-item" id="peserta-${hewanKe}-${slot}">
+                    <span class="text-xs font-bold flex-shrink-0" style="color:var(--fg-muted); width:20px">${slot}/7</span>
+                    <input type="text" class="input-field" placeholder="Nama peserta slot ${slot}" data-hewan="${hewanKe}" data-slot="${slot}" oninput="onPesertaInput(this)">
+                </div>`;
+        }
+
+        function tambahPesertaSapi(hewanKe) {
+            const group = document.getElementById('sapiGroup' + hewanKe);
+            const current = group.children.length;
+            if (current >= 7) {
+                showToast('Maksimal 7 peserta per ekor sapi', 'warning');
+                return;
+            }
+            const div = document.createElement('div');
+            div.innerHTML = generatePesertaInput(hewanKe, current + 1);
+            const newEl = div.firstElementChild;
+            newEl.classList.add('slide-in-right');
+            group.appendChild(newEl);
+
+            if (current + 1 >= 7) {
+                document.getElementById('btnTambah' + hewanKe).disabled = true;
+                document.getElementById('btnTambah' + hewanKe).style.opacity = '0.4';
+            }
+        }
+
+        function onPesertaInput(el) {
+            const hewanKe = parseInt(el.dataset.hewan);
+            const slot = parseInt(el.dataset.slot);
+            const nama = el.value.trim();
+
+            // Update state
+            const idx = state.peserta.findIndex(p => p.hewanKe === hewanKe && p.slot === slot);
+            if (idx >= 0) {
+                if (nama) {
+                    state.peserta[idx].nama = nama;
+                } else {
+                    state.peserta.splice(idx, 1);
+                }
+            } else if (nama) {
+                state.peserta.push({ nama, hewanKe, slot });
+            }
+
+            updateBtnStep1();
+        }
+
+        function updateBtnStep1() {
+            const minPeserta = state.jenisHewan === 'sapi' ? state.jumlahHewan : state.jumlahHewan;
+            const filled = state.peserta.filter(p => p.nama).length;
+            document.getElementById('btnStep1Next').disabled = filled < minPeserta;
+
+            if (filled >= minPeserta) {
+                document.getElementById('btnStep1Next').innerHTML = `Lanjut (${filled} peserta) <i class="fas fa-arrow-right ml-2"></i>`;
+            } else {
+                document.getElementById('btnStep1Next').innerHTML = `Lanjut <i class="fas fa-arrow-right ml-2"></i>`;
+            }
+        }
+
+        // ==================== STEP 2: BERAT & SLIDER ====================
+        function onBeratChange() {
+            const berat = parseFloat(document.getElementById('beratDaging').value);
+            document.getElementById('btnStep2Next').disabled = !(berat && berat >= 1);
+        }
+
+        function onSliderChange() {
+            const k = parseInt(document.getElementById('sliderKeluarga').value);
+            const t = parseInt(document.getElementById('sliderTetangga').value);
+            const f = parseInt(document.getElementById('sliderFakir').value);
+            const total = k + t + f;
+
+            document.getElementById('valKeluarga').textContent = k + '%';
+            document.getElementById('valTetangga').textContent = t + '%';
+            document.getElementById('valFakir').textContent = f + '%';
+
+            const badge = document.getElementById('totalPersenBadge');
+            if (total === 100) {
+                badge.textContent = 'Total: 100% ✓';
+                badge.style.background = 'rgba(45,158,85,0.15)';
+                badge.style.color = 'var(--accent-light)';
+                badge.style.borderColor = 'rgba(45,158,85,0.3)';
+            } else {
+                badge.textContent = `Total: ${total}% (harus 100%)`;
+                badge.style.background = 'rgba(232,93,74,0.15)';
+                badge.style.color = '#f08070';
+                badge.style.borderColor = 'rgba(232,93,74,0.3)';
+            }
+        }
+
+        // ==================== STEP 3: HASIL ====================
+        function generateHasil() {
+            const container = document.getElementById('hasilContainer');
+            const maxPerEkor = state.jenisHewan === 'sapi' ? 7 : 1;
+            const totalBerat = state.beratPerEkor * state.jumlahHewan;
+            const { keluarga: pK, tetangga: pT, fakir: pF } = state.pembagian;
+
+            // Hitung per peserta
+            let pesertaResults = [];
+            let totalFakir = 0, totalTetangga = 0, totalKeluarga = 0;
+
+            // Kelompokkan per hewan
+            for (let h = 1; h <= state.jumlahHewan; h++) {
+                const pesertaHewanIni = state.peserta.filter(p => p.hewanKe === h);
+                const beratEkorIni = state.beratPerEkor;
+                const bagianPerOrang = beratEkorIni / maxPerEkor;
+
+                pesertaHewanIni.forEach(p => {
+                    const beratPeserta = bagianPerOrang;
+                    const k = beratPeserta * pK / 100;
+                    const t = beratPeserta * pT / 100;
+                    const f = beratPeserta * pF / 100;
+                    totalKeluarga += k;
+                    totalTetangga += t;
+                    totalFakir += f;
+
+                    pesertaResults.push({
+                        nama: p.nama,
+                        hewanKe: h,
+                        slot: p.slot,
+                        beratTotal: beratPeserta,
+                        keluarga: k,
+                        tetangga: t,
+                        fakir: f
+                    });
+                });
+
+                // Jika sapi dan peserta kurang dari 7, sisa untuk fakir miskin
+                if (state.jenisHewan === 'sapi') {
+                    const sisaSlot = maxPerEkor - pesertaHewanIni.length;
+                    if (sisaSlot > 0) {
+                        const sisaBerat = bagianPerOrang * sisaSlot;
+                        totalFakir += sisaBerat;
+                        pesertaResults.push({
+                            nama: '— Sisa Bagian (Fakir Miskin) —',
+                            hewanKe: h,
+                            slot: '-',
+                            beratTotal: sisaBerat,
+                            keluarga: 0,
+                            tetangga: 0,
+                            fakir: sisaBerat
+                        });
+                    }
+                }
+            }
+
+            // Donut chart
+            const donutK = pK;
+            const donutT = pT;
+            const donutF = pF;
+            const gradient = `conic-gradient(
+                var(--accent) 0% ${donutK}%,
+                var(--gold) ${donutK}% ${donutK + donutT}%,
+                #64b4dc ${donutK + donutT}% 100%
+            )`;
+
+            const jenisLabel = state.jenisHewan === 'sapi' ? 'Sapi / Kerbau' : 'Kambing / Domba';
+            const maxLabel = state.jenisHewan === 'sapi' ? '7' : '1';
+
+            let html = `
+            <div class="fade-in space-y-6">
+
+                <!-- Ringkasan Utama -->
+                <div class="card p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--accent),var(--gold))">
+                            <i class="fas fa-chart-pie text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Ringkasan Pembagian Qurban</h3>
+                            <p class="text-xs" style="color:var(--fg-muted)">Hasil perhitungan sesuai syariat</p>
+                        </div>
+                    </div>
+
+                    <!-- Info Bar -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                        <div class="p-3 rounded-xl text-center" style="background:rgba(45,158,85,0.08)">
+                            <p class="text-xs" style="color:var(--fg-muted)">Jenis</p>
+                            <p class="text-sm font-bold" style="color:var(--accent-light)">${jenisLabel}</p>
+                        </div>
+                        <div class="p-3 rounded-xl text-center" style="background:rgba(45,158,85,0.08)">
+                            <p class="text-xs" style="color:var(--fg-muted)">Jumlah Ekor</p>
+                            <p class="text-sm font-bold" style="color:var(--accent-light)">${state.jumlahHewan} ekor</p>
+                        </div>
+                        <div class="p-3 rounded-xl text-center" style="background:rgba(212,168,83,0.08)">
+                            <p class="text-xs" style="color:var(--fg-muted)">Total Daging</p>
+                            <p class="text-sm font-bold" style="color:var(--gold-light)">${totalBerat.toFixed(1)} kg</p>
+                        </div>
+                        <div class="p-3 rounded-xl text-center" style="background:rgba(100,180,220,0.08)">
+                            <p class="text-xs" style="color:var(--fg-muted)">Maks/ekor</p>
+                            <p class="text-sm font-bold" style="color:#8ad4f0">${maxLabel} orang</p>
+                        </div>
+                    </div>
+
+                    <!-- Donut & Summary Cards -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="donut-chart" style="background:${gradient}">
+                                <div class="donut-center">
+                                    <p class="text-2xl font-black" style="color:var(--fg)">${totalBerat.toFixed(0)}</p>
+                                    <p class="text-xs" style="color:var(--fg-muted)">kg total</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 mt-4 text-xs">
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:var(--accent)"></span> Keluarga</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:var(--gold)"></span> Tetangga</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#64b4dc"></span> Fakir Miskin</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="summary-card summary-keluarga">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <i class="fas fa-house-chimney text-sm" style="color:var(--accent)"></i>
+                                    <span class="text-xs font-bold" style="color:var(--accent-light)">KELUARGA (${pK}%)</span>
+                                </div>
+                                <p class="text-2xl font-black" style="color:var(--fg)">${totalKeluarga.toFixed(1)} <span class="text-sm font-normal" style="color:var(--fg-muted)">kg</span></p>
+                            </div>
+                            <div class="summary-card summary-tetangga">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <i class="fas fa-people-roof text-sm" style="color:var(--gold)"></i>
+                                    <span class="text-xs font-bold" style="color:var(--gold-light)">TETANGGA (${pT}%)</span>
+                                </div>
+                                <p class="text-2xl font-black" style="color:var(--fg)">${totalTetangga.toFixed(1)} <span class="text-sm font-normal" style="color:var(--fg-muted)">kg</span></p>
+                            </div>
+                            <div class="summary-card summary-fakir">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <i class="fas fa-hand-holding-heart text-sm" style="color:#64b4dc"></i>
+                                    <span class="text-xs font-bold" style="color:#8ad4f0">FAKIR MISKIN (${pF}%)</span>
+                                </div>
+                                <p class="text-2xl font-black" style="color:var(--fg)">${totalFakir.toFixed(1)} <span class="text-sm font-normal" style="color:var(--fg-muted)">kg</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Detail Per Peserta -->
+                <div class="card p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(212,168,83,0.15)">
+                            <i class="fas fa-table-list" style="color:var(--gold)"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Detail Pembagian Per Peserta</h3>
+                            <p class="text-xs" style="color:var(--fg-muted)">Setiap peserta membagi bagiannya ke 3 kategori</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl" style="border:1px solid var(--border)">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Peserta</th>
+                                    <th>${state.jenisHewan === 'sapi' ? 'Ekor/Slot' : 'Ekor Ke-'}</th>
+                                    <th>Total (kg)</th>
+                                    <th style="color:var(--accent-light)">Keluarga</th>
+                                    <th style="color:var(--gold-light)">Tetangga</th>
+                                    <th style="color:#8ad4f0">Fakir Miskin</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+
+            pesertaResults.forEach((p, i) => {
+                const isSisa = p.nama.includes('Sisa Bagian');
+                const namaDisplay = isSisa
+                    ? `<span style="color:var(--fg-muted); font-style:italic">${p.nama}</span>`
+                    : `<span class="font-semibold">${p.nama}</span>`;
+
+                const slotDisplay = state.jenisHewan === 'sapi'
+                    ? `${p.hewanKe} / ${p.slot}`
+                    : `${p.hewanKe}`;
+
+                html += `
+                                <tr ${isSisa ? 'style="background:rgba(100,180,220,0.04)"' : ''}>
+                                    <td class="font-bold" style="color:var(--fg-muted)">${i + 1}</td>
+                                    <td>${namaDisplay}</td>
+                                    <td><span class="badge badge-green text-xs">${slotDisplay}</span></td>
+                                    <td class="font-bold">${p.beratTotal.toFixed(2)}</td>
+                                    <td style="color:var(--accent-light)">${p.keluarga.toFixed(2)}</td>
+                                    <td style="color:var(--gold-light)">${p.tetangga.toFixed(2)}</td>
+                                    <td style="color:#8ad4f0">${p.fakir.toFixed(2)}</td>
+                                </tr>`;
+            });
+
+            html += `
+                                <tr style="border-top:2px solid var(--border)">
+                                    <td colspan="3" class="font-bold" style="color:var(--gold)">TOTAL</td>
+                                    <td class="font-black">${totalBerat.toFixed(2)}</td>
+                                    <td class="font-black" style="color:var(--accent-light)">${totalKeluarga.toFixed(2)}</td>
+                                    <td class="font-black" style="color:var(--gold-light)">${totalTetangga.toFixed(2)}</td>
+                                    <td class="font-black" style="color:#8ad4f0">${totalFakir.toFixed(2)}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Peringatan Syariat -->
+                <div class="card p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(232,93,74,0.15)">
+                            <i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Peringatan Syariat</h3>
+                            <p class="text-xs" style="color:var(--fg-muted)">Hal-hal yang perlu diperhatikan</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl" style="background:rgba(232,93,74,0.06); border:1px solid rgba(232,93,74,0.2)">
+                            <p class="text-sm font-bold mb-2" style="color:#f08070"><i class="fas fa-ban mr-1"></i> Dilarang</p>
+                            <ul class="space-y-1 text-sm" style="color:var(--fg-muted)">
+                                <li>• Menjual daging, kulit, atau bagian qurban</li>
+                                <li>• Memberi upah kepada penyembelih dengan daging qurban</li>
+                                <li>• Memilih hewan yang cacat/buta/sakit</li>
+                                <li>• Menyembelih sebelum waktu shalat Id</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl" style="background:rgba(45,158,85,0.06); border:1px solid rgba(45,158,85,0.2)">
+                            <p class="text-sm font-bold mb-2" style="color:var(--accent-light)"><i class="fas fa-check-circle mr-1"></i> Dianjurkan</p>
+                            <ul class="space-y-1 text-sm" style="color:var(--fg-muted)">
+                                <li>• Menyembelih setelah shalat Idul Adha</li>
+                                <li>• Membaca Bismillah & Takbir saat menyembelih</li>
+                                <li>• Memakan sedikit dari daging qurban</li>
+                                <li>• Kulit bisa disedekahkan atau dipakai sendiri</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="flex flex-wrap gap-3 no-print">
+                    <button class="btn-gold" onclick="cetakHasil()">
+                        <i class="fas fa-print mr-2"></i> Cetak Ringkasan
+                    </button>
+                    <button class="btn-outline" onclick="goToStep(2)">
+                        <i class="fas fa-arrow-left mr-2"></i> Ubah Parameter
+                    </button>
+                    <button class="btn-outline" onclick="resetAll()" style="color:var(--danger); border-color:rgba(232,93,74,0.3)">
+                        <i class="fas fa-rotate-left mr-2"></i> Mulai Ulang
+                    </button>
+                </div>
+            </div>`;
+
+            container.innerHTML = html;
+        }
+
+        // ==================== CETAK ====================
+        function cetakHasil() {
+            // Buka modal print preview lalu window.print()
+            const maxPerEkor = state.jenisHewan === 'sapi' ? 7 : 1;
+            const totalBerat = state.beratPerEkor * state.jumlahHewan;
+            const { keluarga: pK, tetangga: pT, fakir: pF } = state.pembagian;
+            const jenisLabel = state.jenisHewan === 'sapi' ? 'Sapi / Kerbau' : 'Kambing / Domba';
+
+            let pesertaResults = [];
+            let totalFakir = 0, totalTetangga = 0, totalKeluarga = 0;
+
+            for (let h = 1; h <= state.jumlahHewan; h++) {
+                const pesertaHewanIni = state.peserta.filter(p => p.hewanKe === h);
+                const bagianPerOrang = state.beratPerEkor / maxPerEkor;
+
+                pesertaHewanIni.forEach(p => {
+                    const k = bagianPerOrang * pK / 100;
+                    const t = bagianPerOrang * pT / 100;
+                    const f = bagianPerOrang * pF / 100;
+                    totalKeluarga += k; totalTetangga += t; totalFakir += f;
+                    pesertaResults.push({ nama: p.nama, hewanKe: h, slot: p.slot, beratTotal: bagianPerOrang, keluarga: k, tetangga: t, fakir: f });
+                });
+
+                if (state.jenisHewan === 'sapi') {
+                    const sisaSlot = maxPerEkor - pesertaHewanIni.length;
+                    if (sisaSlot > 0) {
+                        const sisaBerat = bagianPerOrang * sisaSlot;
+                        totalFakir += sisaBerat;
+                        pesertaResults.push({ nama: 'Sisa (Fakir Miskin)', hewanKe: h, slot: '-', beratTotal: sisaBerat, keluarga: 0, tetangga: 0, fakir: sisaBerat });
+                    }
+                }
+            }
+
+            const now = new Date();
+            const tanggal = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            const printHTML = `
+                <div style="font-family:'Plus Jakarta Sans',sans-serif; color:#111; padding:20px;">
+                    <div style="text-align:center; margin-bottom:24px; border-bottom:3px double #2d9e55; padding-bottom:16px;">
+                        <h1 style="font-size:22px; font-weight:900; margin:0;">PEMBAGIAN HEWAN QURBAN</h1>
+                        <p style="font-size:13px; color:#666; margin:4px 0 0;">Sesuai Ketentuan Syariat Islam</p>
+                        <p style="font-size:12px; color:#888; margin:4px 0 0;">Tanggal: ${tanggal}</p>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; font-size:13px;">
+                        <div style="background:#f0faf4; padding:10px; border-radius:8px;">
+                            <strong>Jenis Hewan:</strong> ${jenisLabel}
+                        </div>
+                        <div style="background:#f0faf4; padding:10px; border-radius:8px;">
+                            <strong>Jumlah:</strong> ${state.jumlahHewan} ekor
+                        </div>
+                        <div style="background:#fdf8ec; padding:10px; border-radius:8px;">
+                            <strong>Total Daging:</strong> ${totalBerat.toFixed(1)} kg
+                        </div>
+                        <div style="background:#eef7fb; padding:10px; border-radius:8px;">
+                            <strong>Pembagian:</strong> ${pK}% / ${pT}% / ${pF}%
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:20px;">
+                        <div style="background:#e8f5e9; padding:14px; border-radius:10px; text-align:center; border:1px solid #c8e6c9;">
+                            <div style="font-size:11px; color:#2e7d32; font-weight:700;">KELUARGA (${pK}%)</div>
+                            <div style="font-size:24px; font-weight:900; color:#1b5e20;">${totalKeluarga.toFixed(1)} kg</div>
+                        </div>
+                        <div style="background:#fff8e1; padding:14px; border-radius:10px; text-align:center; border:1px solid #ffecb3;">
+                            <div style="font-size:11px; color:#f57f17; font-weight:700;">TETANGGA (${pT}%)</div>
+                            <div style="font-size:24px; font-weight:900; color:#e65100;">${totalTetangga.toFixed(1)} kg</div>
+                        </div>
+                        <div style="background:#e1f5fe; padding:14px; border-radius:10px; text-align:center; border:1px solid #b3e5fc;">
+                            <div style="font-size:11px; color:#0277bd; font-weight:700;">FAKIR MISKIN (${pF}%)</div>
+                            <div style="font-size:24px; font-weight:900; color:#01579b;">${totalFakir.toFixed(1)} kg</div>
+                        </div>
+                    </div>
+
+                    <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:20px;">
+                        <thead>
+                            <tr style="background:#e8f5e9;">
+                                <th style="padding:8px; text-align:left; border:1px solid #c8e6c9;">No</th>
+                                <th style="padding:8px; text-align:left; border:1px solid #c8e6c9;">Nama</th>
+                                <th style="padding:8px; text-align:center; border:1px solid #c8e6c9;">Ekor</th>
+                                <th style="padding:8px; text-align:right; border:1px solid #c8e6c9;">Total (kg)</th>
+                                <th style="padding:8px; text-align:right; border:1px solid #c8e6c9;">Keluarga</th>
+                                <th style="padding:8px; text-align:right; border:1px solid #c8e6c9;">Tetangga</th>
+                                <th style="padding:8px; text-align:right; border:1px solid #c8e6c9;">Fakir Miskin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${pesertaResults.map((p, i) => `
+                                <tr style="background:${i%2===0?'#fff':'#f9faf9'}">
+                                    <td style="padding:6px 8px; border:1px solid #e0e0e0;">${i+1}</td>
+                                    <td style="padding:6px 8px; border:1px solid #e0e0e0; font-weight:600;">${p.nama}</td>
+                                    <td style="padding:6px 8px; border:1px solid #e0e0e0; text-align:center;">${p.hewanKe}${state.jenisHewan==='sapi'?' / '+p.slot:''}</td>
+                                    <td style="padding:6px 8px; border:1px solid #e0e0e0; text-align:right; font-weight:700;">${p.beratTotal.toFixed(2)}</td>
+                                    <td style="padding:6px 8px; border:1px solid #e0e0e0; text-align:right; color:#2e7d32;">${p.keluarga.toFixed(2)}</td>
+                                    <td style="padding:6px 8px; border:1px solid #e0e0e0; text-align:right; color:#e65100;">${p.tetangga.toFixed(2)}</td>
+                                    <td style="padding:6px 8px; border:1px solid #e0e0e0; text-align:right; color:#01579b;">${p.fakir.toFixed(2)}</td>
+                                </tr>
+                            `).join('')}
+                            <tr style="background:#e8f5e9; font-weight:900;">
+                                <td colspan="3" style="padding:8px; border:1px solid #c8e6c9;">TOTAL</td>
+                                <td style="padding:8px; border:1px solid #c8e6c9; text-align:right;">${totalBerat.toFixed(2)}</td>
+                                <td style="padding:8px; border:1px solid #c8e6c9; text-align:right; color:#2e7d32;">${totalKeluarga.toFixed(2)}</td>
+                                <td style="padding:8px; border:1px solid #c8e6c9; text-align:right; color:#e65100;">${totalTetangga.toFixed(2)}</td>
+                                <td style="padding:8px; border:1px solid #c8e6c9; text-align:right; color:#01579b;">${totalFakir.toFixed(2)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="font-size:11px; color:#888; border-top:1px solid #ddd; padding-top:12px; margin-top:12px;">
+                        <p><em>Catatan: Pembagian ini mengikuti ketentuan sunnah Nabi SAW. Daging qurban tidak boleh dijual. Sisa bagian jika peserta tidak mencapai maksimal disedekahkan kepada fakir miskin.</em></p>
+                        <p style="margin-top:8px; text-align:right;">Dicetak pada: ${now.toLocaleString('id-ID')}</p>
+                    </div>
+
+                    <div style="margin-top:30px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; text-align:center;">
+                        <div>
+                            <p style="font-size:12px; font-weight:600;">Panitia Penyembelih</p>
+                            <div style="margin-top:50px; border-bottom:1px solid #333; width:150px; margin-left:auto; margin-right:auto;"></div>
+                            <p style="font-size:11px; color:#666;">(........................)</p>
+                        </div>
+                        <div>
+                            <p style="font-size:12px; font-weight:600;">Ketua Panitia</p>
+                            <div style="margin-top:50px; border-bottom:1px solid #333; width:150px; margin-left:auto; margin-right:auto;"></div>
+                            <p style="font-size:11px; color:#666;">(........................)</p>
+                        </div>
+                        <div>
+                            <p style="font-size:12px; font-weight:600;">Mengetahui</p>
+                            <div style="margin-top:50px; border-bottom:1px solid #333; width:150px; margin-left:auto; margin-right:auto;"></div>
+                            <p style="font-size:11px; color:#666;">(........................)</p>
+                        </div>
+                    </div>
+                </div>`;
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html><head><title>Cetak Pembagian Qurban</title>
+                <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+                <style>@page { margin: 15mm; } body { margin:0; }</style>
+                </head><body>${printHTML}</body></html>`);
+            printWindow.document.close();
+            printWindow.focus();
+            setTimeout(() => printWindow.print(), 500);
+        }
+
+        // ==================== RESET ====================
+        function resetAll() {
+            state = {
+                currentStep: 0,
+                jenisHewan: '',
+                jumlahHewan: 0,
+                peserta: [],
+                beratPerEkor: 0,
+                persenDaging: 55,
+                pembagian: { keluarga: 33, tetangga: 33, fakir: 34 },
+                completedSteps: new Set()
+            };
+
+            // Reset form
+            document.getElementById('jenisHewan').value = '';
+            document.getElementById('jumlahHewan').value = '';
+            document.getElementById('beratDaging').value = '';
+            document.getElementById('persenDaging').value = '55';
+            document.getElementById('sliderKeluarga').value = 33;
+            document.getElementById('sliderTetangga').value = 33;
+            document.getElementById('sliderFakir').value = 34;
+            document.getElementById('valKeluarga').textContent = '33%';
+            document.getElementById('valTetangga').textContent = '33%';
+            document.getElementById('valFakir').textContent = '34%';
+            document.getElementById('jenisInfo').innerHTML = '';
+            document.getElementById('jumlahInfo').innerHTML = '';
+            document.getElementById('ketentuanBox').style.display = 'none';
+            document.getElementById('btnStep0Next').disabled = true;
+            document.getElementById('btnStep1Next').disabled = true;
+            document.getElementById('btnStep2Next').disabled = true;
+            document.getElementById('visualHewan').innerHTML = `
+                <div class="text-5xl mb-3 opacity-30"><i class="fas fa-paw"></i></div>
+                <p class="text-sm" style="color:var(--fg-muted)">Pilih jenis hewan untuk melihat visualisasi</p>`;
+
+            onSliderChange();
+            goToStep(0);
+            showToast('Data berhasil direset', 'success');
+        }
+
+        // ==================== INIT ====================
+        onSliderChange();
+    </script>
+</body>
+</html>
